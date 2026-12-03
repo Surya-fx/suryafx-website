@@ -38,7 +38,7 @@ export function videoField(opts: { name: string; title: string; maxMb: number; d
         title: "Video file (MP4)",
         type: "file",
         options: { accept: "video/mp4" },
-        description: `H.264 MP4, sound off. Aim for under ${opts.maxMb} MB.`,
+        description: `H.264 MP4. Aim for under ${opts.maxMb} MB.`,
         validation: (rule) => (required ? [rule.required().error("Upload an MP4 video."), sizeBudget(rule, opts.maxMb)] : sizeBudget(rule, opts.maxMb)),
       }),
       defineField({

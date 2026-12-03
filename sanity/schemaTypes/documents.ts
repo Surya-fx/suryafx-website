@@ -216,8 +216,8 @@ export const processSection = defineType({
     defineField({
       name: "steps",
       type: "array",
-      description: "Shown as clips on a timeline, in this order. 3–6 steps works best.",
-      validation: (r) => r.max(6),
+      description: "The steps of \"How we make it\", in this order. Up to 10 steps.",
+      validation: (r) => r.max(10),
       of: [
         defineArrayMember({
           type: "object",
