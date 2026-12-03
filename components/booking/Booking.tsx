@@ -3,19 +3,57 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { CalendarDays } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { preconnect } from "react-dom";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** Two columns: pitch + email on the left, Cal.com calendar on the right (lazy-loaded). */
+const CAL_ORIGIN = "https://app.cal.com";
+
+/**
+ * Cal.com booking calendar. The calendar is a heavy third-party app, so it starts loading
+ * as soon as the page is idle (or earlier if the visitor scrolls near it or heads for
+ * "Book a call") — by the time they reach it, it's ready.
+ */
 export function Booking({ calLink, email }: { calLink?: string | null; email?: string | null }) {
   const box = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
+  if (calLink) preconnect(CAL_ORIGIN);
 
   useEffect(() => {
-    if (!calLink || !box.current) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setLoad(true), { rootMargin: "600px 0px" });
+    if (!calLink || !box.current || load) return;
+    const start = () => setLoad(true);
+
+    // 1. Page idle after load.
+    let idle: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(start, { timeout: 2500 });
+      else timer = setTimeout(start, 1500);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+
+    // 2. Visitor scrolls within ~2 screens of the calendar.
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && start(), { rootMargin: "1600px 0px" });
     io.observe(box.current);
-    return () => io.disconnect();
-  }, [calLink]);
+
+    // 3. Visitor points at / taps a "Book a call" or "Contact" link.
+    const intent = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.('a[href*="#contact"], a[href*="#book"]')) start();
+    };
+    document.addEventListener("pointerover", intent, { passive: true });
+    document.addEventListener("focusin", intent);
+    document.addEventListener("touchstart", intent, { passive: true });
+
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer) clearTimeout(timer);
+      io.disconnect();
+      document.removeEventListener("pointerover", intent);
+      document.removeEventListener("focusin", intent);
+      document.removeEventListener("touchstart", intent);
+    };
+  }, [calLink, load]);
 
   useEffect(() => {
     if (!load) return;
