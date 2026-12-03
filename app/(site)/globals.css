@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Palette ─────────────────────────
+   Clean white page, near-black ink, one grey highlight word, black footer. */
+:root {
+  --paper: #f7f7f7;
+  --ink: #0a0a0a;
+  --theatre: #0a0a0a;
+  --projector: #fafafa;
+  --rec: #ff3b30;
+
+  --clip-mango: #f0a23b;
+  --clip-iris: #8b7cf6;
+  --clip-cerulean: #3fa7e0;
+  --clip-rose: #e8638c;
+  --clip-caribbean: #2bb89a;
+  --clip-sand: #c9b48a;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* one easing for everything */
+  --gutter: 20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 64px;
+  }
+}
+
+/* Theme colours are registered so they can transition smoothly. */
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7f7f7;
+}
+@property --fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #121316;
+}
+@property --fg-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(18, 19, 22, 0.56);
+}
+@property --line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(18, 19, 22, 0.12);
+}
+@property --card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+:root {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-muted: rgba(18, 19, 22, 0.56);
+  --line: rgba(18, 19, 22, 0.12);
+  --card: #ffffff;
+}
+/* Kept for dark blocks that opt in (none on the home page now). */
+:root[data-theme="dark"] {
+  --bg: var(--theatre);
+  --fg: var(--projector);
+  --fg-muted: rgba(245, 243, 238, 0.56);
+  --line: rgba(245, 243, 238, 0.12);
+  --card: #17171a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-theatre: var(--theatre);
+  --color-projector: var(--projector);
+  --color-rec: var(--rec);
+  --font-sans: var(--font-inter), "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition:
+    --bg 0.9s var(--ease-out),
+    --fg 0.9s var(--ease-out),
+    --fg-muted 0.9s var(--ease-out),
+    --line 0.9s var(--ease-out),
+    --card 0.9s var(--ease-out);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--clip-cerulean);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ───────────────────────── Type ───────────────────────── */
+/* Display: Inter (SF Pro feel), semibold, tight tracking. */
+@utility font-display {
+  font-family: var(--font-inter), "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+@utility text-hero {
+  font-size: clamp(2.6rem, 6.4vw, 5.75rem);
+}
+@utility text-title {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+}
+@utility text-label {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(1320px + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ───────────────────────── Bits ───────────────────────── */
+.rec-dot {
+  animation: rec 1.6s steps(1) infinite;
+}
+@keyframes rec {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Placeholder media: slow moving light until real videos are uploaded */
+.placeholder-media {
+  background:
+    radial-gradient(70% 90% at var(--p1x, 25%) var(--p1y, 35%), var(--c2) 0%, transparent 65%),
+    radial-gradient(60% 80% at var(--p2x, 85%) var(--p2y, 80%), var(--c1) 0%, transparent 70%),
+    var(--c3);
+  background-size: 170% 170%;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.group:hover .placeholder-media,
+.placeholder-media[data-active="true"] {
+  animation-duration: 10s;
+}
+@keyframes drift {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--line) 25%, transparent 37%, var(--line) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+/* ───────────────────────── Lenis ───────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+  .rec-dot,
+  .placeholder-media,
+  .shimmer {
+    animation: none !important;
+  }
+}
+
+/* ───────────────────────── View transitions (card → project page) ───────────────────────── */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  35% {
+    filter: blur(4px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes reel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ───────────────────────── Trusted-by marquee ───────────────────────── */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

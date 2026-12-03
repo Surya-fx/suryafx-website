@@ -1,0 +1,40 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# sanity
+/.sanity/
+/dist/
+
+# testing
+/coverage
+
+# logs
+*.log
+npm-debug.log*
+
+# env files — never commit secrets (keep the example)
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# local-only files
+/private/
+*.docx
+*.xlsx
+*.pptx
+
+# misc
+.DS_Store
+*.pem

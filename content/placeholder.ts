@@ -1,0 +1,156 @@
+import type { SiteContent } from "@/lib/types";
+
+/**
+ * Built-in content (Surya's own copy, sent 2 Dec 2026). Used until Sanity is connected,
+ * and as a per-section fallback when a CMS document is still empty.
+ * Headline: put a word between *asterisks* to show it in grey.
+ */
+export const placeholderContent: SiteContent = {
+  fromCms: false,
+  settings: {
+    studioName: "Surya",
+    seoTitle: "Surya — Launch videos for SaaS, AI and tech products",
+    seoDescription:
+      "I make launch videos for SaaS, AI and tech products that get you seen and turn views into sign-ups.",
+    ogImage: null,
+    socials: [
+      { platform: "x", url: "https://x.com/Suryafx_" },
+      { platform: "linkedin", url: "https://www.linkedin.com/in/suryafx" },
+      { platform: "instagram", url: "https://www.instagram.com/suryafx_" },
+    ],
+    calLink: "suryafx/quick-call",
+    contactEmail: "hello.suryafx@gmail.com",
+  },
+  hero: {
+    headline: "You built something great.\nNow get it *seen.*",
+    subheadline: "I make launch videos for SaaS, AI and tech products that get you seen and turn views into sign-ups.",
+    availability: null,
+    disciplines: [],
+    ctaLabel: "Book a call",
+    // Logos from Surya (3 Dec 2026), cleaned to dark monochrome in public/logos.
+    clientLogos: [
+      { name: "Commercive", logo: "/logos/commercive.png" },
+      { name: "Pandera", logo: "/logos/pandera.png" },
+      { name: "Grid POS", logo: "/logos/grid-pos.png" },
+      { name: "Dtroop", logo: "/logos/dtroop.png" },
+    ],
+    showreel: { mp4: null, webm: null, poster: null, alt: "Showreel" },
+    showreelLabel: "Showreel 2026",
+    showreelFullUrl: null,
+  },
+  work: [
+    {
+      id: "commercive-dashboard",
+      title: "Commercive: Dashboard Launch",
+      slug: "commercive-dashboard-launch",
+      summary: "Launch video for the Commercive dashboard.",
+      preview: { poster: null, mp4: null, webm: null },
+      fullVideoUrl: null,
+      whatWeMade: [],
+      client: "Commercive",
+      category: "launch-video",
+      stills: [],
+      beforeAfter: null,
+      palette: ["#dfe6ff", "#9db4ff", "#f4f6fb"],
+    },
+    {
+      id: "pandera-launch",
+      title: "Pandera: Launch Video",
+      slug: "pandera-launch-video",
+      summary: "Product launch video for Pandera.",
+      preview: { poster: null, mp4: null, webm: null },
+      fullVideoUrl: null,
+      whatWeMade: [],
+      client: "Pandera",
+      category: "launch-video",
+      stills: [],
+      beforeAfter: null,
+      palette: ["#e9e2d6", "#c9b48a", "#f6f3ee"],
+    },
+    {
+      id: "commercive-feature",
+      title: "Commercive: Feature Explainer",
+      slug: "commercive-feature-explainer",
+      summary: "Explainer showing how a Commercive feature works.",
+      preview: { poster: null, mp4: null, webm: null },
+      fullVideoUrl: null,
+      whatWeMade: [],
+      client: "Commercive",
+      category: "explainer",
+      stills: [],
+      beforeAfter: null,
+      palette: ["#d9ece6", "#8fcfbd", "#f2f7f5"],
+    },
+    {
+      id: "lovable-spec",
+      title: "Lovable: Spec Ad",
+      slug: "lovable-spec-ad",
+      summary: "A self-initiated ad concept for Lovable.",
+      preview: { poster: null, mp4: null, webm: null },
+      fullVideoUrl: null,
+      whatWeMade: [],
+      client: "Lovable",
+      category: "recreation",
+      stills: [],
+      beforeAfter: null,
+      palette: ["#f6dde3", "#f2a3b5", "#fbf3f5"],
+    },
+  ],
+  process: {
+    title: "How we make it",
+    steps: [
+      { title: "Discovery call", duration: "", description: "We cover your product, goal, audience and scope, so I know exactly what the video has to do." },
+      { title: "Script writing", duration: "", description: "I write the script and hook, built around one clear idea. You approve it before anything is designed." },
+      { title: "Mood board", duration: "", description: "We lock the look first: style, color, type and motion feel. No surprises later." },
+      { title: "Animation", duration: "", description: "I bring the approved script and look to life with polished, purposeful motion, timed to your story." },
+      { title: "Sound design", duration: "", description: "Music, sound effects and voiceover timing, so every movement lands." },
+      { title: "Revisions", duration: "", description: "You review and I refine until it's right." },
+      { title: "Final delivery", duration: "", description: "Your final video, ready to publish." },
+    ],
+  },
+  faqs: [
+    {
+      id: "faq-1",
+      question: "What services do you offer?",
+      answer: ["I create launch videos, SaaS explainer videos, dashboard animations, feature explainers, and other product-focused motion design content."],
+    },
+    {
+      id: "faq-2",
+      question: "What is the typical project timeline?",
+      answer: ["Most projects take around **5–7 working days** after script approval. However, the timeline may vary depending on the project's scope and complexity."],
+    },
+    {
+      id: "faq-3",
+      question: "Do you work with clients worldwide?",
+      answer: ["Absolutely! I collaborate remotely with startups, SaaS companies, brands, and creative teams from around the world."],
+    },
+    {
+      id: "faq-4",
+      question: "How can I get started?",
+      answer: ["You can reach me through email, my social media pages, or book a call to discuss your project and ideas."],
+    },
+    {
+      id: "faq-5",
+      question: "How much does a project cost?",
+      answer: ["Pricing depends on the project's scope and complexity. Message me to get a free quote!"],
+    },
+  ],
+  testimonials: [
+    {
+      id: "sam-jacobs",
+      name: "Sam Jacobs",
+      role: "Co-founder",
+      company: "Commercive",
+      location: "New York",
+      quote: "Very impressive overall. Nailed it. This is fire.",
+      photo: "/testimonials/sam-jacobs.jpg",
+      video: { mp4: null, webm: null, poster: null },
+    },
+  ],
+  cta: {
+    headlineStart: "You built something great.",
+    headlineEnd: "Now get it seen.",
+    body: "Tell me about your product. I'll reply with a plan, a timeline and a quote.",
+    ctaLabel: "Book a call",
+  },
+};
