@@ -19,6 +19,7 @@ export type SiteSettings = {
   seoTitle: string;
   seoDescription: string;
   ogImage?: string | null;
+  siteIcon?: string | null;
   socials: { platform: SocialPlatform; url: string }[];
   calLink?: string | null;
   contactEmail?: string | null;

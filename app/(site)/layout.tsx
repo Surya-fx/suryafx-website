@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { Providers } from "@/components/providers/Providers";
 import { getSiteContent } from "@/lib/content";
-import { siteUrl } from "@/lib/utils";
+import { iconImage, siteUrl } from "@/lib/utils";
 import "./globals.css";
 
 // Inter (with optical sizing) for everything — the clean, SF-like look Surya asked for.
@@ -18,6 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: settings.seoTitle,
     description: settings.seoDescription,
     alternates: { canonical: "/" },
+    // Icon uploaded in the CMS, otherwise the built-in one.
+    icons: settings.siteIcon
+      ? { icon: { url: iconImage(settings.siteIcon, 192), sizes: "192x192", type: "image/png" }, apple: iconImage(settings.siteIcon, 180) }
+      : { icon: { url: "/icon.svg", sizes: "any", type: "image/svg+xml" } },
     openGraph: {
       type: "website",
       url: "/",
