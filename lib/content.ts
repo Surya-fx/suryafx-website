@@ -35,6 +35,7 @@ function merge(raw: Raw): SiteContent {
       seoTitle: pick(s.seoTitle, ph.settings.seoTitle),
       seoDescription: pick(s.seoDescription, ph.settings.seoDescription),
       ogImage: s.ogImage ?? null,
+      siteIcon: s.siteIcon ?? null,
       socials: (s.socials ?? []).filter((x) => x?.url),
       calLink: s.calLink ?? null,
       contactEmail: s.contactEmail ?? null,

@@ -52,12 +52,17 @@ export function parseVideoUrl(url?: string | null): EmbedInfo | null {
   return null;
 }
 
-/** Ask the Sanity image CDN for a right-sized, modern-format image. Leaves other URLs alone. */
+/** Ask the Sanity image CDN for a right-sized (never enlarged), modern-format image. Leaves other URLs alone. */
 export function sizedImage(url: string | null | undefined, width: number) {
   if (!url) return undefined;
   if (!url.includes("cdn.sanity.io/images")) return url;
   const sep = url.includes("?") ? "&" : "?";
-  return `${url}${sep}w=${width}&auto=format&q=80`;
+  return `${url}${sep}w=${width}&fit=max&auto=format&q=80`;
+}
+
+/** Square PNG for browser tabs and home screens, cut from the icon uploaded in the CMS. */
+export function iconImage(url: string, size: number) {
+  return `${url}?w=${size}&h=${size}&fit=crop&fm=png`;
 }
 
 /** Render **bold** in plain placeholder strings without pulling in a markdown parser. */

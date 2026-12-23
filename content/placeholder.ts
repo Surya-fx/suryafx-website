@@ -13,6 +13,7 @@ export const placeholderContent: SiteContent = {
     seoDescription:
       "I make launch videos for SaaS, AI and tech products that get you seen and turn views into sign-ups.",
     ogImage: null,
+    siteIcon: null,
     socials: [
       { platform: "x", url: "https://x.com/Suryafx_" },
       { platform: "linkedin", url: "https://www.linkedin.com/in/suryafx" },

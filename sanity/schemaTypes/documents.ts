@@ -18,6 +18,13 @@ export const siteSettings = defineType({
     defineField({ name: "studioName", title: "Studio name", type: "string", description: "Shown in the top-left pill.", validation: (r) => r.required().max(24) }),
     defineField({ name: "seoTitle", title: "Google title", type: "string", description: "The title in Google results and browser tabs (~60 characters).", validation: (r) => r.max(70) }),
     defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 3, description: "One or two sentences (~155 characters).", validation: (r) => r.max(200) }),
+    defineField({
+      name: "siteIcon",
+      title: "Site icon (profile picture)",
+      type: "image",
+      options: { accept: "image/png,image/jpeg,image/webp" },
+      description: "The small picture next to your site name in browser tabs, Google and chat apps. Square PNG or JPG, at least 512×512, filled to the corners. Leave empty to use the black S.",
+    }),
     defineField({ name: "ogImage", title: "Share image", type: "image", description: "Shown when the site is shared on WhatsApp, X, LinkedIn… 1200×630. Leave empty to use an auto-generated one." }),
     defineField({
       name: "socials",

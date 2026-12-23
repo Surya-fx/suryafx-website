@@ -12,6 +12,7 @@ export const siteQuery = defineQuery(`{
   "settings": *[_type == "siteSettings"][0]{
     studioName, seoTitle, seoDescription,
     "ogImage": ogImage.asset->url,
+    "siteIcon": siteIcon.asset->url,
     "socials": coalesce(socials[]{platform, url}, []),
     calLink, contactEmail
   },

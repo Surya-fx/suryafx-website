@@ -6,7 +6,7 @@ function Item({ logo, hidden }: { logo: ClientLogo; hidden?: boolean }) {
     <li className="flex h-10 shrink-0 items-center gap-2.5 text-black/45" aria-hidden={hidden || undefined}>
       {logo.logo ? (
         // eslint-disable-next-line @next/next/no-img-element -- small CMS logos (often SVG)
-        <img src={sizedImage(logo.logo, 240)} alt={hidden ? "" : logo.name} className="h-8 w-auto object-contain opacity-55 grayscale transition-opacity duration-300 hover:opacity-90" loading="lazy" />
+        <img src={sizedImage(logo.logo, 640)} alt={hidden ? "" : logo.name} className="h-8 w-auto object-contain opacity-55 grayscale transition-opacity duration-300 hover:opacity-90" loading="lazy" />
       ) : (
         <>
           {/* Wordmark until the real logo is uploaded */}
